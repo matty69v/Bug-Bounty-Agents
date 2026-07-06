@@ -2,7 +2,7 @@
 
 **Generated:** 2026-07-06  
 **Last restructured:** 2026-07-06  
-**Total files:** ~340 (41 generated + 43 agents + 70 extracted + 188+ bug reports)  
+**Total files:** ~352 (53 generated + 43 agents + 70 extracted + 188+ bug reports)  
 **Author:** Autonomous Bug-Bounty Agent
 
 ---
@@ -19,7 +19,7 @@
 │
 ├── agents/                42 BBH agent prompts (moved from root)
 ├── tricks/                8 exploitation technique instruction files
-├── templates/             3 reporting/template instruction files + original templates/
+├── templates/             15 reporting/template instruction files + original templates/
 ├── tests_rules/           21 testing methodology & rules instruction files
 ├── program_overview_rules/ 9 recon, scope & program compliance files
 ├── tips/                  4 best-practice instruction files
@@ -46,12 +46,24 @@
 | `29-webapp-file-upload-rce.md` | File upload bypass techniques leading to RCE via extension tricks, magic bytes, and .htaccess |
 | `30-webapp-cors-misconfiguration.md` | CORS misconfiguration testing with origin reflection, wildcards, and exfil PoC |
 
-### `templates/` — Reporting Templates & Setup (3 + original)
+### `templates/` — Reporting Templates, Setup & Attacker-Mindset Guides (15 + original)
 | File | Summary |
 |------|---------|
 | `20-reporting-poc-report-writing.md` | Bug bounty report writing with full template, evidence rules, and pre-submit checklist |
 | `21-reporting-cvss-v4-calculation.md` | CVSS v4.0 calculation guide covering new metrics, vector format, and score examples |
 | `22-tools-bounty-toolkit-setup.md` | Complete bug bounty toolkit setup script for Go tools, Python tools, and wordlists |
+| `41-attacker-jwt-forge-ato.md` | JWT algorithm confusion → forged tokens → full account takeover, CVSS 9.1 |
+| `42-attacker-oauth-redirect-ato.md` | OAuth redirect URI manipulation → auth code interception → SSO bypass, CVSS 9.3 |
+| `43-attacker-mass-assignment-privesc.md` | Mass assignment & prototype pollution → privilege escalation, CVSS 8.8 |
+| `44-attacker-nosql-injection-auth-bypass.md` | NoSQL injection via `$ne`, `$regex`, `$gt` → auth bypass → data extraction, CVSS 9.8 |
+| `45-attacker-bizlogic-pricing-manipulation.md` | Business logic abuse: negative quantities, coupon race, refund overflow → financial loss |
+| `46-attacker-2fa-bypass-chain-ato.md` | 2FA bypass via response manipulation, race conditions, OAuth linking → ATO, CVSS 9.1 |
+| `47-attacker-cache-poisoning-xss.md` | Web cache poisoning via unkeyed headers → persistent XSS to every visitor, CVSS 8.2 |
+| `48-attacker-request-smuggling-waf-bypass.md` | CL.TE/TE.CL smuggling → WAF bypass, cache poisoning, ATO, CVSS 9.1 |
+| `49-attacker-idor-chaining-admin.md` | IDOR chaining: UUID enumeration → parameter mining → admin access, CVSS 8.6 |
+| `50-attacker-subdomain-takeover-cloud-account.md` | DNS CNAME takeover → cloud account compromise via metadata, CVSS 8.1 |
+| `51-attacker-supply-chain-dependency-confusion.md` | Dependency confusion: register missing private packages → CI/CD RCE, CVSS 9.8 |
+| `52-attacker-low-to-critical-chain-builder.md` | Chain builder: combine 3+ low/med findings into critical severity, CVSS 10.0 |
 | *(plus original `templates/` directory with agent prompt templates)* |
 
 ### `tests_rules/` — Testing Methodology, Rules & Validation (21 files)
@@ -222,4 +234,4 @@ All files below live under `extracted/opencode-bug-bounty-extracted/`.
 
 ---
 
-**Grand total: ~340 files across 6 instruction folders + agents/ + extracted/ + bug-bounty-reports/**
+**Grand total: ~352 files across 6 instruction folders + agents/ + extracted/ + bug-bounty-reports/**
