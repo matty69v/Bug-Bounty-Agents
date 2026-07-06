@@ -6,7 +6,7 @@ body:
     id: agent
     attributes:
       label: Affected agent
-      description: Filename of the agent (e.g. `web-hunter.md`).
+      description: Path to the agent file (e.g. `agents/web-hunter.md`).
     validations:
       required: true
   - type: textarea

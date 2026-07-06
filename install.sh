@@ -86,13 +86,9 @@ detect() {
 # ---- install / uninstall actions -------------------------------------------
 
 agent_files() {
-  # All top-level agent .md files except README/AGENTS/CHANGELOG/etc.
-  find "$SCRIPT_DIR" -maxdepth 1 -type f -name '*.md' \
-    ! -name 'README.md' \
-    ! -name 'AGENTS.md' \
-    ! -name 'CHANGELOG.md' \
-    ! -name 'CONTRIBUTING.md' \
-    ! -name 'SECURITY.md'
+  # All agent .md files in the agents/ subdirectory
+  find "$SCRIPT_DIR/agents" -maxdepth 1 -type f -name '*.md' \
+    ! -name 'README.md'
 }
 
 install_to_dir() {
