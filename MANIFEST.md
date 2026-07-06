@@ -1,60 +1,110 @@
-# MANIFEST — Bug Bounty Instruction Pack
+# MANIFEST — Bug Bounty Instruction Pack (Reorganized)
 
 **Generated:** 2026-07-06  
-**Total files:** 40  
-**Author:** Autonomous Bug-Bounty Agent  
+**Last restructured:** 2026-07-06  
+**Total files:** ~340 (41 generated + 43 agents + 70 extracted + 188+ bug reports)  
+**Author:** Autonomous Bug-Bounty Agent
 
 ---
 
-| # | File Name | Category | Summary |
-|---|-----------|----------|---------|
-| 01 | `01-recon-subdomain-enumeration.md` | Recon | Passive subdomain enumeration via subfinder, amass, assetfinder, crt.sh, Chaos API, with DNS resolution and HTTP probing |
-| 02 | `02-recon-passive-os-fingerprinting.md` | Recon | Passive OS fingerprinting via TTL analysis, HTTP headers, whatweb, and Wappalyzer technology detection |
-| 03 | `03-recon-certificate-transparency-monitoring.md` | Recon | Certificate transparency log monitoring via crt.sh, Censys, CertSpotter with continuous cron setup |
-| 04 | `04-webapp-ssrf-bypass-techniques.md` | Web-App | SSRF detection and bypass including IP encoding, protocol smuggling, cloud metadata, and DNS rebinding |
-| 05 | `05-webapp-reflected-xss-payload-library.md` | Web-App | Reflected XSS payloads organized by context with CSP bypass techniques and polyglot payloads |
-| 06 | `06-webapp-dom-based-xss-testing.md` | Web-App | DOM-based XSS testing covering sources, sinks, postMessage listeners, and DOM Invader usage |
-| 07 | `07-webapp-sqli-union-based.md` | Web-App | Union-based SQL injection with column enumeration, database fingerprinting, and data extraction |
-| 08 | `08-webapp-sqli-blind-boolean-based.md` | Web-App | Blind boolean-based SQL injection with conditional response analysis and binary search extraction |
-| 09 | `09-api-graphql-introspection-abuse.md` | API | GraphQL introspection, schema extraction, alias-based IDOR, batching DoS, and auth bypass |
-| 10 | `10-api-rest-parameter-pollution.md` | API | HTTP parameter pollution for REST APIs including duplicate parameters and WAF bypass techniques |
-| 11 | `11-cloud-aws-iam-policy-misconfiguration.md` | Cloud | AWS IAM misconfiguration hunting including over-permissive policies, AssumeRole, and privilege escalation |
-| 12 | `12-cloud-gcp-service-account-exposure.md` | Cloud | GCP service account key exposure, metadata server abuse, and bucket enumeration |
-| 13 | `13-cloud-azure-rbac-over-grant.md` | Cloud | Azure RBAC over-privilege detection, Managed Identity abuse, and Key Vault enumeration |
-| 14 | `14-mobile-android-in-app-debugging.md` | Mobile | Android app security testing via APK decompilation, Frida, and SSL pinning bypass |
-| 15 | `15-mobile-ios-binary-static-analysis.md` | Mobile | iOS binary analysis including IPA extraction, Mach-O inspection, and class-dump reverse engineering |
-| 16 | `16-network-smb-null-session-enumeration.md` | Network | SMB null session enumeration via rpcclient, enum4linux, and Impacket |
-| 17 | `17-network-tls-downgrade-attacks.md` | Network | TLS security testing with testssl.sh, protocol downgrade detection, and cipher strength analysis |
-| 18 | `18-iot-firmware-extraction-uart.md` | IoT | IoT firmware extraction via UART including pin identification, binwalk, and filesystem analysis |
-| 19 | `19-iot-insecure-default-credentials.md` | IoT | Testing for insecure default credentials on IoT devices using common databases and automated tools |
-| 20 | `20-reporting-poc-report-writing.md` | Reporting | Bug bounty report writing with full template, evidence rules, and pre-submit checklist |
-| 21 | `21-reporting-cvss-v4-calculation.md` | Reporting | CVSS v4.0 calculation guide covering new metrics, vector format, and score examples |
-| 22 | `22-tools-bounty-toolkit-setup.md` | Tools | Complete bug bounty toolkit setup script for Go tools, Python tools, and wordlists |
-| 23 | `23-tips-time-management.md` | Tips | Time management strategies including rotation rules, rabbit hole limits, and session planning |
-| 24 | `24-tips-responsible-disclosure-email.md` | Tips | Responsible disclosure email templates for initial contact, follow-up, and escalation |
-| 25 | `25-tips-handling-duplicate-findings.md` | Tips | Strategies for handling duplicate findings professionally with rebuttal templates |
-| 26 | `26-webapp-ssti-testing.md` | Web-App | Server-Side Template Injection detection and exploitation across 7+ template engines |
-| 27 | `27-webapp-xxe-injection.md` | Web-App | XML External Entity injection including classic, blind OOB, and SVG/DOCX-based attacks |
-| 28 | `28-webapp-csrf-race-conditions.md` | Web-App | CSRF detection and race condition testing with Turbo Intruder single-packet attack |
-| 29 | `29-webapp-file-upload-rce.md` | Web-App | File upload bypass techniques leading to RCE via extension tricks, magic bytes, and .htaccess |
-| 30 | `30-webapp-cors-misconfiguration.md` | Web-App | CORS misconfiguration testing with origin reflection, wildcards, and exfil PoC |
-| 31 | `31-infra-docker-kubernetes-security.md` | Infrastructure | Docker/K8s container escape, RBAC enumeration, and pod security assessment |
-| 32 | `32-infra-active-directory-enumeration.md` | Infrastructure | Active Directory enumeration, kerberoasting, AS-REP roasting, and ACL abuse |
-| 33 | `33-infra-cicd-pipeline-attacks.md` | Infrastructure | CI/CD pipeline security testing including GitHub Actions injection and OIDC abuse |
-| 34 | `34-llm-prompt-injection-redteam.md` | Infrastructure | LLM/GenAI red teaming covering prompt injection, RAG poisoning, and tool abuse |
-| 35 | `35-web3-smart-contract-audit.md` | Infrastructure | Smart contract audit methodology with 10 bug classes and Foundry PoC template |
-| 36 | `36-recon-js-analysis-secrets.md` | Recon | JavaScript bundle analysis, secret scanning, and hidden API endpoint discovery |
-| 37 | `37-recon-github-dorking.md` | Recon | GitHub dorking for secrets, exposed configs, and internal tool discovery |
-| 38 | `38-recon-port-scanning-strategies.md` | Recon | Port scanning methodology covering wide/deep approaches and service mapping |
-| 39 | `39-methodology-ab-signal-chaining.md` | Methodology | A→B→C bug chaining methodology with cluster hunt protocol and known chain patterns |
-| 40 | `40-methodology-target-scoring.md` | Methodology | Target scoring system, program selection, and time investment decision framework |
-| 41 | `RESPECT_SCOPE.md` | Meta | Strict scope compliance, HackerOne alias usage, custom headers, rate limits, and legal guardrails |
+## Repository Structure
+
+```
+/ (root — original repo files)
+├── AGENTS.md              Original agent index (kept at root)
+├── README.md / LICENSE / CHANGELOG / CONTRIBUTING / SECURITY
+├── install.sh
+├── MANIFEST.md            This file
+├── audit-log.txt          Generation audit trail
+│
+├── agents/                42 BBH agent prompts (moved from root)
+├── tricks/                8 exploitation technique instruction files
+├── templates/             3 reporting/template instruction files + original templates/
+├── tests_rules/           21 testing methodology & rules instruction files
+├── program_overview_rules/ 9 recon, scope & program compliance files
+├── tips/                  4 best-practice instruction files
+├── extracted/             ~70 reference files from BugHunter toolkit
+├── bug-bounty-reports/    188+ real-world bug bounty report examples
+├── .github/               GitHub templates & workflows
+├── templates/             Original agent prompt templates
+└── examples/              Original agent prompt examples
+```
 
 ---
 
-## Extracted Content from opencode-bug-bounty/toolkit/
+## Instruction Files by Folder
 
-The following files were extracted from the BugHunter toolkit and copied into subdirectories under `opencode-bug-bounty-extracted/`.
+### `tricks/` — Exploitation Techniques (8 files)
+| File | Summary |
+|------|---------|
+| `04-webapp-ssrf-bypass-techniques.md` | SSRF detection and bypass including IP encoding, protocol smuggling, cloud metadata, and DNS rebinding |
+| `05-webapp-reflected-xss-payload-library.md` | Reflected XSS payloads organized by context with CSP bypass techniques and polyglot payloads |
+| `06-webapp-dom-based-xss-testing.md` | DOM-based XSS testing covering sources, sinks, postMessage listeners, and DOM Invader usage |
+| `26-webapp-ssti-testing.md` | Server-Side Template Injection detection and exploitation across 7+ template engines |
+| `27-webapp-xxe-injection.md` | XML External Entity injection including classic, blind OOB, and SVG/DOCX-based attacks |
+| `28-webapp-csrf-race-conditions.md` | CSRF detection and race condition testing with Turbo Intruder single-packet attack |
+| `29-webapp-file-upload-rce.md` | File upload bypass techniques leading to RCE via extension tricks, magic bytes, and .htaccess |
+| `30-webapp-cors-misconfiguration.md` | CORS misconfiguration testing with origin reflection, wildcards, and exfil PoC |
+
+### `templates/` — Reporting Templates & Setup (3 + original)
+| File | Summary |
+|------|---------|
+| `20-reporting-poc-report-writing.md` | Bug bounty report writing with full template, evidence rules, and pre-submit checklist |
+| `21-reporting-cvss-v4-calculation.md` | CVSS v4.0 calculation guide covering new metrics, vector format, and score examples |
+| `22-tools-bounty-toolkit-setup.md` | Complete bug bounty toolkit setup script for Go tools, Python tools, and wordlists |
+| *(plus original `templates/` directory with agent prompt templates)* |
+
+### `tests_rules/` — Testing Methodology, Rules & Validation (21 files)
+| File | Summary |
+|------|---------|
+| `07-webapp-sqli-union-based.md` | Union-based SQL injection with column enumeration, database fingerprinting, and data extraction |
+| `08-webapp-sqli-blind-boolean-based.md` | Blind boolean-based SQL injection with conditional response analysis and binary search extraction |
+| `09-api-graphql-introspection-abuse.md` | GraphQL introspection, schema extraction, alias-based IDOR, batching DoS, and auth bypass |
+| `10-api-rest-parameter-pollution.md` | HTTP parameter pollution for REST APIs including duplicate parameters and WAF bypass |
+| `11-cloud-aws-iam-policy-misconfiguration.md` | AWS IAM misconfiguration hunting including over-permissive policies, AssumeRole, privesc |
+| `12-cloud-gcp-service-account-exposure.md` | GCP service account key exposure, metadata server abuse, and bucket enumeration |
+| `13-cloud-azure-rbac-over-grant.md` | Azure RBAC over-privilege detection, Managed Identity abuse, and Key Vault enumeration |
+| `14-mobile-android-in-app-debugging.md` | Android app security testing via APK decompilation, Frida, and SSL pinning bypass |
+| `15-mobile-ios-binary-static-analysis.md` | iOS binary analysis including IPA extraction, Mach-O inspection, and class-dump |
+| `16-network-smb-null-session-enumeration.md` | SMB null session enumeration via rpcclient, enum4linux, and Impacket |
+| `17-network-tls-downgrade-attacks.md` | TLS security testing with testssl.sh, protocol downgrade detection, and cipher strength |
+| `18-iot-firmware-extraction-uart.md` | IoT firmware extraction via UART including pin identification, binwalk, and filesystem analysis |
+| `19-iot-insecure-default-credentials.md` | Testing for insecure default credentials on IoT devices using common databases |
+| `31-infra-docker-kubernetes-security.md` | Docker/K8s container escape, RBAC enumeration, and pod security assessment |
+| `32-infra-active-directory-enumeration.md` | Active Directory enumeration, kerberoasting, AS-REP roasting, and ACL abuse |
+| `33-infra-cicd-pipeline-attacks.md` | CI/CD pipeline security testing including GitHub Actions injection and OIDC abuse |
+| `34-llm-prompt-injection-redteam.md` | LLM/GenAI red teaming covering prompt injection, RAG poisoning, and tool abuse |
+| `35-web3-smart-contract-audit.md` | Smart contract audit methodology with 10 bug classes and Foundry PoC template |
+| `39-methodology-ab-signal-chaining.md` | A→B→C bug chaining methodology with cluster hunt protocol and known chain patterns |
+| `FOLLOW_ME_IM_INSTRUCTIONS.md` | Master 1198-line rules consolidation: 5-phase methodology, 7-Question Gate, CVSS scoring, credential pipeline |
+| `RULES_TO_WRITE_THE_REPORT.md` | Structured report writing rules with severity classification and evidence requirements |
+
+### `program_overview_rules/` — Recon, Scope & Program Compliance (9 files)
+| File | Summary |
+|------|---------|
+| `01-recon-subdomain-enumeration.md` | Passive subdomain enumeration via subfinder, amass, assetfinder, crt.sh, Chaos API |
+| `02-recon-passive-os-fingerprinting.md` | Passive OS fingerprinting via TTL analysis, HTTP headers, whatweb, Wappalyzer |
+| `03-recon-certificate-transparency-monitoring.md` | Certificate transparency log monitoring via crt.sh, Censys, CertSpotter |
+| `36-recon-js-analysis-secrets.md` | JavaScript bundle analysis, secret scanning, and hidden API endpoint discovery |
+| `37-recon-github-dorking.md` | GitHub dorking for secrets, exposed configs, and internal tool discovery |
+| `38-recon-port-scanning-strategies.md` | Port scanning methodology covering wide/deep approaches and service mapping |
+| `40-methodology-target-scoring.md` | Target scoring system, program selection, and time investment decision framework |
+| `RESPECT_SCOPE.md` | Strict scope compliance, HackerOne alias usage, custom headers, rate limits, legal guardrails |
+| `_scope-guard.md` | Shared scope enforcement block (from original BBH agents) |
+
+### `tips/` — Best Practices & Advice (4 files)
+| File | Summary |
+|------|---------|
+| `23-tips-time-management.md` | Time management strategies including rotation rules, rabbit hole limits, and session planning |
+| `24-tips-responsible-disclosure-email.md` | Responsible disclosure email templates for initial contact, follow-up, and escalation |
+| `25-tips-handling-duplicate-findings.md` | Strategies for handling duplicate findings professionally with rebuttal templates |
+| `CLAUDE.md` | Claude-specific operational instructions and constraints
+
+---
+
+## Extracted Reference Content (from BugHunter toolkit)
+
+All files below live under `extracted/opencode-bug-bounty-extracted/`.
 
 ### docs/ (7 files)
 
@@ -172,4 +222,4 @@ The following files were extracted from the BugHunter toolkit and copied into su
 
 ---
 
-**Grand total: 41 generated instruction files + ~70 extracted reference files**
+**Grand total: ~340 files across 6 instruction folders + agents/ + extracted/ + bug-bounty-reports/**
