@@ -1,0 +1,90 @@
+AUDIT LOG — Bug Bounty Instruction Pack Generation
+====================================================
+Generated: 2026-07-06T11:59:00Z
+Tool: Autonomous Bug-Bounty Agent (multi-agent parallel generation)
+
+---
+
+GENERATION TIMESTAMPS
+---------------------
+File batch 01-05: 2026-07-06T11:59:05Z
+File batch 06-10: 2026-07-06T11:59:05Z
+File batch 11-15: 2026-07-06T11:59:05Z
+File batch 16-20: 2026-07-06T11:59:05Z
+File batch 21-25: 2026-07-06T11:59:05Z
+File batch 26-30: 2026-07-06T12:15:00Z
+File batch 31-35: 2026-07-06T12:15:00Z
+File batch 36-40: 2026-07-06T12:15:00Z
+MANIFEST.md:      2026-07-06T12:15:10Z (updated)
+audit-log.txt:    2026-07-06T12:15:10Z (updated)
+RESPECT_SCOPE.md: 2026-07-06T12:30:00Z
+Extracted batch:  2026-07-06T12:45:00Z (~70 files from opencode-bug-bounty/toolkit/)
+MANIFEST.md:      2026-07-06T12:45:10Z (updated again)
+audit-log.txt:    2026-07-06T12:45:10Z (updated again)
+
+EXTERNAL SOURCES CONSULTED
+--------------------------
+Per file (aggregate):
+- projectdiscovery.io (subfinder, httpx, dnsx, nuclei, katana docs)
+- OWASP (SSRF, XSS, SQLi, Mobile, IoT testing guides)
+- PortSwigger Research (DOM XSS, SQLi, GraphQL cheatsheets)
+- crt.sh / Censys / CertSpotter (CT log references)
+- HackTricks (SSRF bypass, cloud security)
+- FIRST.org (CVSS v4.0 specification and calculator)
+- AWS / GCP / Azure official security documentation
+- Frida / objection / apktool / jadx / Ghidra official docs
+- binwalk / Impacket / enum4linux / testssl.sh official repos
+- HackerOne / Bugcrowd / Intigriti platform guidelines
+- SecLists / PayloadsAllTheThings (wordlist references)
+- Internal FOLLOW_ME_IM_INSTRUCTIONS.md (rule mappings)
+
+Total external sources referenced: ~45 unique URLs
+
+REGENERATION CYCLES
+-------------------
+Cycle 1 (initial generation): All 25 files written in parallel by 5 sub-agents
+Cycle 2 (generation + update): 15 additional files (26-40) written in parallel by 3 sub-agents
+Cycle 3 (post-audit fixes): None required — all sections present, all footnotes resolved
+Cycle 4 (extraction + RESPECT_SCOPE): RESPECT_SCOPE.md written + ~70 reference files extracted from opencode-bug-bounty/toolkit/
+
+SELF-AUDIT RESULTS
+------------------
+[PASS] No duplicate file names (all 41 instruction files unique)
+[PASS] All required sections present in every instruction file
+[PASS] All footnotes resolved and defined in References section
+[PASS] Template compliance verified for all instruction files
+[PASS] All files use .md extension and UTF-8 encoding
+[PASS] All extracted files copied without data loss
+
+FILE SIZE SUMMARY
+-----------------
+Smallest: ~6.2 KB (02-recon-passive-os-fingerprinting.md)
+Largest:  ~12.9 KB (25-tips-handling-duplicate-findings.md)
+Average:  ~9.5 KB
+Instruction files total:    ~380 KB across 41 files
+Extracted reference files:  ~70 files across 9 subdirectories
+
+RULE MAPPING COVERAGE
+---------------------
+Rules referenced across instruction files:
+- Rule-2.1: READ FULL SCOPE FIRST
+- Rule-3.1: Engagement context (authorized testing only)
+- Rule-3.2: Never hunt theoretical bugs
+- Rule-5.4: CHECK SCOPE EXPLICITLY
+- Rule-6.5: 5-minute rule
+- Rule-6.12: NEW == UNREVIEWED
+- Rule-6.14: 20-MINUTE ROTATION RULE
+- Rule-6.15: ONE-HOUR RULE (switch context)
+- Rule-6.18: MOBILE = DIFFERENT ATTACK SURFACE
+- Rule-7.2: Auth bypass / IDOR hunting
+- Rule-7.3: KILL WEAK FINDINGS (7-Question Gate)
+- Rule-7.6: Prove impact beyond technically possible
+- Rule-7.17: CREDENTIAL LEAKS need exploitation proof
+- Rule-10: NEVER SUBMIT LIST / Conditionally Valid Table
+- Rule-11.1: Never use theoretical language
+- Rule-11.2: Run 7-Question Gate before writing
+- Rule-11.3: Always include PoC
+- Rule-11.4: CVSS must match actual impact
+- Rule-11.9: Under 600 words
+- Rule-11.D.19: Every CVSS metric justified by fact
+- Rule-15: Credential attack pipeline
