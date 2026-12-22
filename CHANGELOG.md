@@ -20,6 +20,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `README.md` redesigned: centered hero, monochrome badges, categorized agent
   catalog, ASCII workflow diagram, contributor section.
 
+### Fixed
+- `install.sh`: `--target all` reported `unknown target:` and the interactive
+  prompt printed an empty client list when no supported client was installed.
+  `detect()` now prints nothing (instead of one empty line) when nothing
+  matched, so the "no supported clients detected" guidance is reached.
+
 ## [1.0.0] - 2026-04-01
 
 ### Added
