@@ -80,7 +80,10 @@ detect() {
   command -v claude  >/dev/null 2>&1 && found+=("claude")
   command -v code    >/dev/null 2>&1 && found+=("copilot")
   command -v cursor  >/dev/null 2>&1 && found+=("cursor")
-  printf '%s\n' "${found[@]:-}"
+  # Print nothing when no client matched: "${found[@]:-}" expands to a single
+  # empty string, which mapfile turns into one empty element (a bogus target).
+  [[ ${#found[@]} -gt 0 ]] && printf '%s\n' "${found[@]}"
+  return 0
 }
 
 # ---- install / uninstall actions -------------------------------------------
